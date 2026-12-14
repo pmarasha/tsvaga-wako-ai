@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tsvaga Wako AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">TW</span><span>Tsvaga Wako <small>AI · Missing Persons & Reunification</small></span></a>
+  <nav>
+    <a href="{{ url_for('main.cases') }}">Search Cases</a>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('main.report') }}">Report Person</a>
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('main.admin') }}">Admin</a>{% endif %}
+      <a class="nav-cta" href="{{ url_for('main.logout') }}">Sign Out</a>
+    {% else %}
+      <a href="{{ url_for('main.login') }}">Sign In</a>
+      <a class="nav-cta" href="{{ url_for('main.register') }}">Create Account</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><strong>Tsvaga Wako AI</strong><span>Prototype · If someone is missing, contact the relevant authorities immediately. This site is not an emergency response service.</span></footer>
+</body>
+</html>

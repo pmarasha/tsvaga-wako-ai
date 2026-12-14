@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">FINDING PEOPLE. RECONNECTING FAMILIES.</div>
+    <h1>Every missing person<br><span>deserves to be found.</span></h1>
+    <p>A community and institutional platform to report missing people, share verified alerts, submit sightings, and support safe family reunification.</p>
+    <div class="hero-actions"><a class="button primary" href="{{ url_for('main.report') }}">＋ Report a Missing Person</a><a class="button ghost" href="{{ url_for('main.cases') }}">Search Missing Persons →</a></div>
+    <div class="trust-note"><span class="pulse"></span> Reports are reviewed before becoming public alerts.</div>
+  </div>
+  <div class="hero-art"><div class="map-glow"></div><div class="map-card"><div class="map-label">COMMUNITY SEARCH NETWORK <span>● LIVE PROTOTYPE</span></div><div class="map-lines"></div><div class="map-pin pin1">●</div><div class="map-pin pin2">●</div><div class="map-pin pin3">●</div><div class="map-center">Zimbabwe<br><small>One community. One shared hope.</small></div></div><div class="floating-card"><div class="mini-icon">⌕</div><div><b>Every lead matters</b><small>Share information safely</small></div></div></div>
+</section>
+<section class="stats"><div><b>{{ total }}</b><span>Reports in prototype</span></div><div><b>{{ cases|length }}</b><span>Public alerts displayed</span></div><div><b>{{ located }}</b><span>Located safely</span></div><div><b>24/7</b><span>Community awareness</span></div></section>
+<section class="section-heading"><div><div class="eyebrow">COMMUNITY ALERTS</div><h2>People we're searching for</h2><p>Only reviewed and approved cases appear here.</p></div><a class="text-link" href="{{ url_for('main.cases') }}">View all cases →</a></section>
+{% if cases %}<div class="case-grid">{% for person in cases %}<article class="case-card"><a href="{{ url_for('main.case_detail', case_id=person.id) }}">{% if person.photo_filename %}<img class="case-photo" src="{{ url_for('static', filename='uploads/' + person.photo_filename) }}" alt="Photo of {{ person.full_name }}">{% else %}<div class="photo-placeholder">PHOTO<br><small>Not provided</small></div>{% endif %}</a><div class="case-content"><span class="status">{{ person.status }}</span><h3><a href="{{ url_for('main.case_detail', case_id=person.id) }}">{{ person.full_name }}</a></h3><p>{{ person.age or 'Age unknown' }} · Last seen {{ person.last_seen_location }}</p><small class="case-ref">{{ person.case_ref }}</small><a class="card-link" href="{{ url_for('main.case_detail', case_id=person.id) }}">View details →</a></div></article>{% endfor %}</div>{% else %}<div class="empty-state"><div class="empty-icon">⌕</div><h3>No public cases yet</h3><p>Approved public alerts will appear here. Sample records can be added for development and testing.</p><a class="button ghost" href="{{ url_for('main.cases') }}">Explore case search</a></div>{% endif %}
+<section class="callout"><div><div class="eyebrow">YOU COULD HELP BRING SOMEONE HOME</div><h2>Have you seen someone?<br>Know something that could help?</h2><p>Share a sighting through a verified case page. Please do not approach anyone or publish private information.</p></div><a class="button light" href="{{ url_for('main.cases') }}">Search alerts & submit a tip</a></section>
+{% endblock %}
